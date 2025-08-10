@@ -18,11 +18,16 @@ app = FastAPI(title="MediLink Health API", version="1.0.0")
 # CORS middleware for frontend access
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "https://medilinkhealth.org"],
+    allow_origins=[
+        "http://localhost:3000",
+        "https://medilinkhealth.org",
+        "https://aa3669e5b5f4.ngrok-free.app"
+    ],
     allow_credentials=True,
-    allow_methods=["GET", "POST", "PUT", "DELETE"],
-    allow_headers=["Authorization", "Content-Type"],
+    allow_methods=["*"],  # allow GET, POST, PUT, DELETE, OPTIONS, etc.
+    allow_headers=["*"],  # allow all headers
 )
+
 
 # JWT Configuration
 SECRET_KEY = os.getenv("SECRET_KEY", "fallback-key-for-dev")
